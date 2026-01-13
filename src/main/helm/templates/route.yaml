@@ -1,0 +1,41 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: {{ include "customer-backend.fullname" . }}
+  labels:
+    {{- include "customer-backend.labels" . | nindent 4 }}
+  {{- with .Values.route.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  to:
+    kind: Service
+    name: {{ include "customer-backend.fullname" . }}
+  port:
+    targetPort: http
+
+  {{- if .Values.route.tls }}
+  # ADICIONAR ESSE TRECHO - SOLUÇÃO
+  # TLS habilita HTTPS. Com insecureEdgeTerminationPolicy=Allow,
+  # o mesmo host aceita HTTP e HTTPS.
+  tls:
+    termination: {{ default "edge" .Values.route.tls.termination }}
+    insecureEdgeTerminationPolicy: {{ default "Allow" .Values.route.tls.insecureEdgeTerminationPolicy }}
+    {{- with .Values.route.tls.certificate }}
+    certificate: |-
+      {{- . | nindent 6 }}
+    {{- end }}
+    {{- with .Values.route.tls.key }}
+    key: |-
+      {{- . | nindent 6 }}
+    {{- end }}
+    {{- with .Values.route.tls.caCertificate }}
+    caCertificate: |-
+      {{- . | nindent 6 }}
+    {{- end }}
+    {{- with .Values.route.tls.destinationCACertificate }}
+    destinationCACertificate: |-
+      {{- . | nindent 6 }}
+    {{- end }}
+  {{- end }}

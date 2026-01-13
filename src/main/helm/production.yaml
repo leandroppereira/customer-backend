@@ -1,0 +1,35 @@
+# ADICIONAR ESSE TRECHO - SOLUÇÃO
+# Image repository exigido
+image:
+  repository: default-route-openshift-image-registry.apps.cluster-cpjsd.cpjsd.sandbox1789.opentlc.com/finestmart/customer-backend
+  tag: latest
+  pullPolicy: Always
+
+# ADICIONAR ESSE TRECHO - SOLUÇÃO
+# Nome do deployment exigido
+fullnameOverride: customer-backend-production
+
+# ADICIONAR ESSE TRECHO - SOLUÇÃO
+# Label stage exigido
+podLabels:
+  stage: production
+
+# ADICIONAR ESSE TRECHO - SOLUÇÃO
+# 2 Pods exigidos
+replicaCount: 2
+
+# ADICIONAR ESSE TRECHO - SOLUÇÃO
+# Resource limits exigidos
+resources:
+  limits:
+    cpu: 500m
+    memory: 1Gi
+
+# ADICIONAR ESSE TRECHO - SOLUÇÃO
+# TLS exigido para acesso público
+route:
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+  annotations:
+    haproxy.router.openshift.io/ssl-redirect: "true"

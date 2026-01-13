@@ -1,0 +1,29 @@
+# ADICIONAR ESSE TRECHO - SOLUÇÃO
+# Image repository exigido
+image:
+  repository: default-route-openshift-image-registry.apps.cluster-cpjsd.cpjsd.sandbox1789.opentlc.com/finestmart/customer-backend
+  tag: latest
+  pullPolicy: Always
+
+# ADICIONAR ESSE TRECHO - SOLUÇÃO
+# Nome do deployment exigido
+fullnameOverride: customer-backend-devel
+
+# ADICIONAR ESSE TRECHO - SOLUÇÃO
+# Label stage exigido
+podLabels:
+  stage: devel
+
+# ADICIONAR ESSE TRECHO - SOLUÇÃO
+# Resource limits exigidos
+resources:
+  limits:
+    cpu: 250m
+    memory: 512Mi
+
+route:
+  tls:
+    termination: edge
+    # ADICIONAR ESSE TRECHO - SOLUÇÃO
+    # Allow => aceita HTTP e HTTPS
+    insecureEdgeTerminationPolicy: Allow
